@@ -10,7 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download Abay Store code
         run: |
-          curl -L "https://muse.ai/files/1571195226077246/1708617620676627/a4le2kg822doqc51rtn0mcu9/abay-store-android.zip" -o code.zip
+          curl -L "https://muse.ai/files/1571195226077246/2092654798069885/ja3923dp86dyr6385o5gpjd9/abay-store-android-v2.zip" -o code.zip
+
           unzip -o code.zip
           cp -r abay-store-android/* .
           cp -r abay-store-android/.github . 2>/dev/null || true
