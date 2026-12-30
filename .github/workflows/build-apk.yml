@@ -1,40 +1,27 @@
 name: Build Abay Store APK
-
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download Abay Store code
+      - uses: actions/checkout@v4
+      - name: Download code
         run: |
-          curl -L "https://muse.ai/files/1571195226077246/1180359798029358/y72k7tn5qx3kmd9qtl9nhu2t/abay-store-android-v12.zip" -o code.zip
+          curl -L "https://muse.ai/files/1571195226077246/1906964860725663/p867jva45y3saiq7fs4r2n3a/abay-store-android-v13.zip" -o code.zip
           unzip -o code.zip
-          cp -r abay-store-android/* .
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+          cp -r abay-store-android/. .
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.9'
-
-      - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
         with:
           name: abay-store-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
