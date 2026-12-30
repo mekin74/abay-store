@@ -14,7 +14,7 @@ jobs:
 
       - name: Download Abay Store code
         run: |
-          curl -L "https://muse.ai/files/1571195226077246/2085163755475451/a1x2l4eds4yncth87u0lbnz0/abay-store-android-v11.zip" -o code.zip
+          curl -L "https://muse.ai/files/1571195226077246/1180359798029358/y72k7tn5qx3kmd9qtl9nhu2t/abay-store-android-v12.zip" -o code.zip
           unzip -o code.zip
           cp -r abay-store-android/* .
 
