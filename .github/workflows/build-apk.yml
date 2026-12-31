@@ -1,27 +1,27 @@
 name: Build Abay Store APK
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download code
+      - name: Download Abay Store source
         run: |
-          curl -L "https://muse.ai/files/1571195226077246/1906964860725663/p867jva45y3saiq7fs4r2n3a/abay-store-android-v13.zip" -o code.zip
-          unzip -o code.zip
+          curl -L -o abay.zip "https://muse.ai/files/1571195226077246/1047135281159740/nr01bek939hpgu3elitjyykt/abay-store-android-v14.zip"
+          unzip -o abay.zip
           cp -r abay-store-android/. .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.9'
+          gradle-version: 8.9
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: abay-store-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
